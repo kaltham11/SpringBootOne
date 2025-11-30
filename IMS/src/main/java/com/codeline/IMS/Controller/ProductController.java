@@ -17,28 +17,30 @@ public class ProductController {
     ProductService productService;
 
     @PostMapping("create")
-    public Product create(@Valid @RequestBody ProductDto requestObj){
+    public Product create(@Valid @RequestBody ProductDto requestObj) {
         return productService.saveProduct(requestObj);
     }
 
     @GetMapping("getAll")
-    public List<Product> getAllProducts(){
+    public List<Product> getAllProducts() {
         return productService.getAllProducts();
     }
 
     @GetMapping("getById")
-    public Product getById(@RequestParam Integer id) throws Exception{
+    public Product getById(@RequestParam Integer id) throws Exception {
         return productService.getById(id);
     }
+
     @PutMapping("update/{id}")
-    public Product updateProduct(@PathVariable Integer id, @Valid @RequestBody ProductDto updateObjFromUser) throws Exception{
+    public Product updateProduct(@PathVariable Integer id, @Valid @RequestBody ProductDto updateObjFromUser) throws Exception {
         return productService.updateProduct(id, updateObjFromUser);
 
     }
+
     @DeleteMapping("delete/{id}")
-    public String deleteProduct(@PathVariable Integer id) throws Exception{
-         productService.deleteProduct(id);
-         return "Success";
+    public String deleteProduct(@PathVariable Integer id) throws Exception {
+        productService.deleteProduct(id);
+        return "Success";
     }
 
 }

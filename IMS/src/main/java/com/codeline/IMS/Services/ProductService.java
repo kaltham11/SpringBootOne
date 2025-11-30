@@ -14,8 +14,8 @@ public class ProductService {
     @Autowired
     ProductRepository productRepository;
 
-    public Product saveProduct(ProductDto productDto){
-        Product product=new Product();
+    public Product saveProduct(ProductDto productDto) {
+        Product product = new Product();
         product.setProductName(productDto.getProductName());
         product.setCategory(productDto.getCategory());
         product.setPrice(productDto.getPrice());
@@ -26,22 +26,22 @@ public class ProductService {
         return productRepository.save(product);
     }
 
-    public List<Product> getAllProducts(){
+    public List<Product> getAllProducts() {
         return productRepository.findAll().stream().filter(product -> product.getIsActive()).toList();
     }
 
-    public Product getById(Integer id) throws Exception{
-        Product existingProduct=productRepository.findById(id).get();
-        if(existingProduct != null && existingProduct.getIsActive()){
+    public Product getById(Integer id) throws Exception {
+        Product existingProduct = productRepository.findById(id).get();
+        if (existingProduct != null && existingProduct.getIsActive()) {
             return existingProduct;
-        }else{
+        } else {
             throw new Exception("BAD REQUEST");
         }
     }
 
-    public Product updateProduct(Integer id ,ProductDto productDot)throws Exception{
-       Product existingProduct=productRepository.findById(id).get();
-        if(existingProduct != null && existingProduct.getIsActive()){
+    public Product updateProduct(Integer id, ProductDto productDot) throws Exception {
+        Product existingProduct = productRepository.findById(id).get();
+        if (existingProduct != null && existingProduct.getIsActive()) {
             existingProduct.setProductName(productDot.getProductName());
             existingProduct.setCategory(productDot.getCategory());
             existingProduct.setPrice(productDot.getPrice());
@@ -49,18 +49,18 @@ public class ProductService {
 
             existingProduct.setUpdateDate(new Date());
             return productRepository.save(existingProduct);
-        }else{
+        } else {
             throw new Exception("BAD REQUEST");
         }
     }
 
-    public Product deleteProduct(Integer id) throws Exception{
-        Product existingProduct=productRepository.findById(id).get();
-        if(existingProduct!=null && existingProduct.getIsActive()){
+    public Product deleteProduct(Integer id) throws Exception {
+        Product existingProduct = productRepository.findById(id).get();
+        if (existingProduct != null && existingProduct.getIsActive()) {
             existingProduct.setUpdateDate(new Date());
             existingProduct.setIsActive(Boolean.FALSE);
             return productRepository.save(existingProduct);
-        }else{
+        } else {
             throw new Exception("BAD REQUEST");
         }
 
